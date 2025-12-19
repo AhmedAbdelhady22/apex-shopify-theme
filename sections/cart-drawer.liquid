@@ -1,0 +1,139 @@
+{{ 'section-cart-drawer.css' | asset_url | stylesheet_tag }}
+
+<apex-drawer id="CartDrawer" class="cart-drawer" aria-label="{{ 'cart.general.title' | t }}">
+  <div class="cart-drawer__header">
+    <h2 class="cart-drawer__title h5">{{ 'cart.general.title' | t }}</h2>
+    <button type="button" class="cart-drawer__close" aria-label="{{ 'accessibility.close' | t }}" onclick="this.closest('apex-drawer').close()">
+      {% render 'icon-close' %}
+    </button>
+  </div>
+
+  <div class="cart-drawer__body" data-cart-drawer-body>
+    {%- if cart.item_count > 0 -%}
+      <div class="cart-drawer__items">
+        {%- for item in cart.items -%}
+          <div class="cart-drawer__item" data-cart-item data-key="{{ item.key }}">
+            <a href="{{ item.url }}" class="cart-drawer__item-image">
+              {%- if item.image -%}
+                <img 
+                  src="{{ item.image | image_url: width: 150 }}"
+                  alt="{{ item.image.alt | default: item.product.title }}"
+                  width="75"
+                  height="75"
+                  loading="lazy"
+                >
+              {%- endif -%}
+            </a>
+            
+            <div class="cart-drawer__item-details">
+              <a href="{{ item.url }}" class="cart-drawer__item-title">{{ item.product.title }}</a>
+              
+              {%- unless item.product.has_only_default_variant -%}
+                <p class="cart-drawer__item-variant">{{ item.variant.title }}</p>
+              {%- endunless -%}
+              
+              <div class="cart-drawer__item-price">
+                {%- if item.original_price != item.final_price -%}
+                  <span class="cart-drawer__item-sale-price">{{ item.final_price | money }}</span>
+                  <s class="cart-drawer__item-original-price">{{ item.original_price | money }}</s>
+                {%- else -%}
+                  <span>{{ item.original_price | money }}</span>
+                {%- endif -%}
+              </div>
+              
+              <div class="cart-drawer__item-quantity">
+                <quantity-input class="quantity-input quantity-input--sm">
+                  <button type="button" data-quantity-minus aria-label="{{ 'accessibility.decrease_quantity' | t: title: item.product.title }}">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M5 12h14"/>
+                    </svg>
+                  </button>
+                  <input 
+                    type="number"
+                    name="quantity"
+                    class="quantity-input__field"
+                    value="{{ item.quantity }}"
+                    min="0"
+                    data-quantity-input
+                    data-key="{{ item.key }}"
+                  >
+                  <button type="button" data-quantity-plus aria-label="{{ 'accessibility.increase_quantity' | t: title: item.product.title }}">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M12 5v14M5 12h14"/>
+                    </svg>
+                  </button>
+                </quantity-input>
+              </div>
+            </div>
+            
+            <button 
+              type="button" 
+              class="cart-drawer__item-remove"
+              aria-label="{{ 'accessibility.remove_item' | t: title: item.product.title }}"
+              data-remove-item
+              data-key="{{ item.key }}"
+            >
+              {% render 'icon-close' %}
+            </button>
+          </div>
+        {%- endfor -%}
+      </div>
+    {%- else -%}
+      <div class="cart-drawer__empty">
+        <p>{{ 'cart.general.empty' | t }}</p>
+        <a href="{{ routes.all_products_collection_url }}" class="btn btn--primary" onclick="this.closest('apex-drawer').close()">
+          {{ 'cart.general.continue_shopping' | t }}
+        </a>
+      </div>
+    {%- endif -%}
+  </div>
+
+  {%- if cart.item_count > 0 -%}
+    <div class="cart-drawer__footer">
+      {%- if settings.cart_show_note -%}
+        <div class="cart-drawer__note">
+          <label for="CartNote" class="form-label">{{ 'cart.general.note' | t }}</label>
+          <textarea 
+            id="CartNote"
+            name="note"
+            class="form-input"
+            placeholder="{{ 'cart.general.note_placeholder' | t }}"
+            data-cart-note
+          >{{ cart.note }}</textarea>
+        </div>
+      {%- endif -%}
+      
+      <div class="cart-drawer__subtotal">
+        <span>{{ 'cart.general.subtotal' | t }}</span>
+        <span class="cart-drawer__subtotal-amount" data-cart-subtotal>{{ cart.total_price | money }}</span>
+      </div>
+      
+      <p class="cart-drawer__disclaimer">{{ 'cart.general.shipping_note' | t }}</p>
+      
+      <div class="cart-drawer__buttons">
+        <a href="{{ routes.cart_url }}" class="btn btn--secondary btn--full">
+          {{ 'cart.general.view_cart' | t }}
+        </a>
+        <button type="submit" name="checkout" class="btn btn--primary btn--full" form="cart-drawer-form">
+          {{ 'cart.general.checkout' | t }}
+        </button>
+      </div>
+      
+      {%- if additional_checkout_buttons -%}
+        <div class="cart-drawer__dynamic-checkout">
+          {{ content_for_additional_checkout_buttons }}
+        </div>
+      {%- endif -%}
+    </div>
+    
+    <form id="cart-drawer-form" action="{{ routes.cart_url }}" method="post"></form>
+  {%- endif -%}
+</apex-drawer>
+
+{% schema %}
+{
+  "name": "Cart drawer",
+  "class": "section-cart-drawer",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,271 @@
+/* ===============================================
+   APEX THEME - PRODUCT CARD COMPONENT
+   =============================================== */
+
+.card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Card Media */
+.card__media {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--color-surface);
+    border-radius: var(--border-radius);
+}
+
+.card__media::before {
+    content: '';
+    display: block;
+}
+
+/* Aspect Ratios */
+.card__media--portrait::before {
+    padding-bottom: 133.33%;
+    /* 3:4 */
+}
+
+.card__media--square::before {
+    padding-bottom: 100%;
+    /* 1:1 */
+}
+
+.card__media--landscape::before {
+    padding-bottom: 75%;
+    /* 4:3 */
+}
+
+.card__media--adapt::before {
+    padding-bottom: 0;
+}
+
+.card__media--adapt {
+    aspect-ratio: var(--card-aspect-ratio, 3/4);
+}
+
+.card__image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity var(--duration-default) ease,
+        transform var(--duration-long) ease;
+}
+
+.card__image--secondary {
+    opacity: 0;
+}
+
+/* Hover Image Swap */
+.card:hover .card__image--primary,
+.card:focus-within .card__image--primary {
+    opacity: 0;
+}
+
+.card:hover .card__image--secondary,
+.card:focus-within .card__image--secondary {
+    opacity: 1;
+}
+
+/* Hover Zoom (alternative) */
+.card--zoom:hover .card__image,
+.card--zoom:focus-within .card__image {
+    transform: scale(1.05);
+}
+
+/* Badges */
+.card__badges {
+    position: absolute;
+    top: var(--space-sm);
+    left: var(--space-sm);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+}
+
+/* Quick Add Button */
+.card__quick-add {
+    position: absolute;
+    bottom: var(--space-sm);
+    left: var(--space-sm);
+    right: var(--space-sm);
+    z-index: 2;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity var(--duration-short) ease,
+        transform var(--duration-short) ease;
+}
+
+.card:hover .card__quick-add,
+.card:focus-within .card__quick-add {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Always visible on touch devices */
+@media (hover: none) {
+    .card__quick-add {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card__quick-add .btn {
+    width: 100%;
+    backdrop-filter: blur(8px);
+    background-color: rgba(var(--color-background-rgb), 0.9);
+    color: var(--color-text);
+    border-color: transparent;
+}
+
+.card__quick-add .btn:hover {
+    background-color: var(--color-primary);
+    color: var(--color-background);
+}
+
+/* Card Content */
+.card__content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    padding-top: var(--space-md);
+    flex-grow: 1;
+}
+
+.card__content--center {
+    text-align: center;
+    align-items: center;
+}
+
+/* Vendor */
+.card__vendor {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+/* Title */
+.card__title {
+    font-family: var(--font-body);
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--color-text);
+    margin: 0;
+
+    /* Truncate to 2 lines */
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.card__link {
+    text-decoration: none;
+    color: inherit;
+}
+
+.card__link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+/* Price */
+.card__price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-xs);
+    font-size: var(--font-size-sm);
+}
+
+.card__price-regular {
+    font-weight: 600;
+}
+
+.card__price-compare {
+    color: var(--color-text-secondary);
+    text-decoration: line-through;
+}
+
+.card__price-sale {
+    font-weight: 600;
+    color: var(--color-accent);
+}
+
+.card__price-from {
+    color: var(--color-text-secondary);
+    font-weight: 400;
+}
+
+/* Sold Out State */
+.card--soldout .card__media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: rgba(var(--color-background-rgb), 0.4);
+    z-index: 1;
+}
+
+.card--soldout .card__title,
+.card--soldout .card__price {
+    opacity: 0.6;
+}
+
+/* Skeleton Loading */
+.card--skeleton .card__media,
+.card--skeleton .card__title,
+.card--skeleton .card__price {
+    background: linear-gradient(90deg,
+            var(--color-surface) 25%,
+            var(--color-border) 50%,
+            var(--color-surface) 75%);
+    background-size: 200% 100%;
+    animation: skeleton-loading 1.5s infinite;
+    border-radius: var(--border-radius);
+}
+
+.card--skeleton .card__title {
+    height: 1.2em;
+    width: 80%;
+}
+
+.card--skeleton .card__price {
+    height: 1em;
+    width: 40%;
+}
+
+@keyframes skeleton-loading {
+    0% {
+        background-position: 200% 0;
+    }
+
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+
+    .card__image,
+    .card__quick-add {
+        transition: none;
+    }
+
+    .card--skeleton .card__media,
+    .card--skeleton .card__title,
+    .card--skeleton .card__price {
+        animation: none;
+    }
+}

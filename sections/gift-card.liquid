@@ -1,0 +1,234 @@
+<section class="gift-card section">
+  <div class="container">
+    <div class="gift-card__inner">
+      <header class="gift-card__header">
+        {%- if settings.logo != blank -%}
+          <img 
+            src="{{ settings.logo | image_url: width: 200 }}"
+            alt="{{ shop.name }}"
+            class="gift-card__logo"
+            width="100"
+            height="50"
+          >
+        {%- else -%}
+          <h1 class="gift-card__shop-name">{{ shop.name }}</h1>
+        {%- endif -%}
+        
+        <p class="gift-card__subheading">{{ 'gift_cards.issued.subtext' | t }}</p>
+      </header>
+
+      <div class="gift-card__image-wrapper">
+        <img 
+          src="{{ 'gift-card/card.svg' | shopify_asset_url }}"
+          alt="{{ 'gift_cards.issued.image_alt' | t }}"
+          class="gift-card__image"
+          width="350"
+          height="220"
+        >
+        
+        {%- assign formatted_initial_value = gift_card.initial_value | money_without_trailing_zeros: gift_card.currency -%}
+        <span class="gift-card__amount h2">{{ formatted_initial_value }}</span>
+        
+        {%- if gift_card.enabled == false or gift_card.expired -%}
+          <span class="gift-card__badge badge badge--error">{{ 'gift_cards.issued.expired' | t }}</span>
+        {%- endif -%}
+      </div>
+
+      <div class="gift-card__code-wrapper">
+        <label class="gift-card__code-label" for="GiftCardCode">
+          {{ 'gift_cards.issued.code_label' | t | default: 'Gift card code' }}
+        </label>
+        <div class="gift-card__code-container">
+          <input 
+            type="text"
+            id="GiftCardCode"
+            class="gift-card__code form-input"
+            value="{{ gift_card.code | format_code }}"
+            readonly
+            aria-describedby="gift-card-code-tooltip"
+          >
+          <button type="button" class="gift-card__copy-btn btn btn--secondary btn--sm" data-copy-code>
+            {{ 'gift_cards.issued.copy_code' | t }}
+          </button>
+        </div>
+        <span id="gift-card-code-tooltip" class="gift-card__copied visually-hidden" role="status">
+          {{ 'gift_cards.issued.copy_code_success' | t }}
+        </span>
+      </div>
+
+      {%- if gift_card.balance != gift_card.initial_value -%}
+        <p class="gift-card__balance">
+          {{ 'gift_cards.issued.remaining_html' | t: balance: gift_card.balance | money }}
+        </p>
+      {%- endif -%}
+
+      {%- if gift_card.expires_on -%}
+        <p class="gift-card__expires">
+          {{ 'gift_cards.issued.expiration_date' | t: date: gift_card.expires_on | date: format: 'date' }}
+        </p>
+      {%- endif -%}
+
+      <div class="gift-card__qr" data-qr-code>
+        {%- if gift_card.qr_identifier -%}
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&data={{ gift_card.qr_identifier | url_encode }}" alt="QR Code" width="120" height="120" loading="lazy">
+        {%- endif -%}
+      </div>
+
+      <div class="gift-card__actions">
+        <a href="{{ shop.url }}" class="btn btn--primary" target="_blank" rel="noopener">
+          {{ 'gift_cards.issued.shop_link' | t }}
+        </a>
+        
+        {%- if gift_card.pass_url -%}
+          <a href="{{ gift_card.pass_url }}" class="btn btn--secondary">
+            {{ 'gift_cards.issued.add_to_apple_wallet' | t }}
+          </a>
+        {%- endif -%}
+        
+        <button type="button" class="btn btn--tertiary" onclick="window.print()">
+          {{ 'gift_cards.issued.print' | t }}
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .gift-card {
+    text-align: center;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: var(--space-xl) 0;
+  }
+  
+  .gift-card__inner {
+    max-width: 400px;
+    margin: 0 auto;
+  }
+  
+  .gift-card__logo {
+    max-width: 100px;
+    margin: 0 auto var(--space-md);
+  }
+  
+  .gift-card__shop-name {
+    margin-bottom: var(--space-md);
+  }
+  
+  .gift-card__subheading {
+    font-size: var(--font-size-lg);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-xl);
+  }
+  
+  .gift-card__image-wrapper {
+    position: relative;
+    margin-bottom: var(--space-xl);
+  }
+  
+  .gift-card__image {
+    width: 100%;
+    max-width: 350px;
+    height: auto;
+  }
+  
+  .gift-card__amount {
+    position: absolute;
+    bottom: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    color: white;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+  }
+  
+  .gift-card__badge {
+    position: absolute;
+    top: var(--space-md);
+    right: var(--space-md);
+  }
+  
+  .gift-card__code-wrapper {
+    margin-bottom: var(--space-lg);
+  }
+  
+  .gift-card__code-label {
+    display: block;
+    margin-bottom: var(--space-sm);
+    font-weight: 600;
+  }
+  
+  .gift-card__code-container {
+    display: flex;
+    gap: var(--space-sm);
+  }
+  
+  .gift-card__code {
+    flex-grow: 1;
+    font-family: monospace;
+    font-size: var(--font-size-lg);
+    text-align: center;
+    letter-spacing: 0.1em;
+  }
+  
+  .gift-card__copied:not(.visually-hidden) {
+    display: block;
+    margin-top: var(--space-sm);
+    font-size: var(--font-size-sm);
+    color: var(--color-success);
+  }
+  
+  .gift-card__balance,
+  .gift-card__expires {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-md);
+  }
+  
+  .gift-card__qr {
+    margin-bottom: var(--space-xl);
+  }
+  
+  .gift-card__qr img {
+    max-width: 120px;
+    margin: 0 auto;
+  }
+  
+  .gift-card__actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+  
+  @media print {
+    .gift-card__copy-btn,
+    .gift-card__actions {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  document.querySelector('[data-copy-code]')?.addEventListener('click', async function() {
+    const codeInput = document.getElementById('GiftCardCode');
+    const tooltip = document.getElementById('gift-card-code-tooltip');
+    
+    try {
+      await navigator.clipboard.writeText(codeInput.value);
+      tooltip.classList.remove('visually-hidden');
+      setTimeout(() => tooltip.classList.add('visually-hidden'), 2000);
+    } catch (err) {
+      codeInput.select();
+      document.execCommand('copy');
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Gift card",
+  "tag": "section",
+  "class": "section-gift-card",
+  "settings": []
+}
+{% endschema %}

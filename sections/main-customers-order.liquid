@@ -1,0 +1,175 @@
+<section class="customer-section section--sm">
+  <div class="container">
+    <a href="{{ routes.account_url }}" class="customer-section__back link">
+      ← {{ 'customer.orders.back_to_account' | t | default: 'Back to account' }}
+    </a>
+    
+    <header class="customer-order__header">
+      <h1 class="h2">{{ 'customer.orders.order_number' | t }} {{ order.name }}</h1>
+      <time datetime="{{ order.created_at | date: '%Y-%m-%d' }}">{{ order.created_at | date: format: 'date' }}</time>
+    </header>
+    
+    <div class="customer-order__grid">
+      <div class="customer-order__items">
+        <table class="customer-order__table">
+          <thead>
+            <tr>
+              <th colspan="2">{{ 'products.product.product' | t | default: 'Product' }}</th>
+              <th>{{ 'products.product.sku' | t }}</th>
+              <th>{{ 'products.product.price' | t | default: 'Price' }}</th>
+              <th>{{ 'products.product.quantity' | t }}</th>
+              <th>{{ 'cart.item.total' | t }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {%- for line_item in order.line_items -%}
+              <tr>
+                <td class="customer-order__item-image">
+                  {%- if line_item.image -%}
+                    <img src="{{ line_item.image | image_url: width: 100 }}" alt="{{ line_item.title }}" width="50" height="50">
+                  {%- endif -%}
+                </td>
+                <td>
+                  <strong>{{ line_item.product.title }}</strong>
+                  {%- unless line_item.variant.title == 'Default Title' -%}
+                    <br><span class="text-sm text-secondary">{{ line_item.variant.title }}</span>
+                  {%- endunless -%}
+                </td>
+                <td>{{ line_item.sku }}</td>
+                <td>{{ line_item.final_price | money }}</td>
+                <td>{{ line_item.quantity }}</td>
+                <td>{{ line_item.final_line_price | money }}</td>
+              </tr>
+            {%- endfor -%}
+          </tbody>
+        </table>
+      </div>
+      
+      <div class="customer-order__summary">
+        <h2 class="h4">{{ 'cart.general.summary' | t | default: 'Summary' }}</h2>
+        
+        <dl class="customer-order__totals">
+          <div>
+            <dt>{{ 'cart.general.subtotal' | t }}</dt>
+            <dd>{{ order.line_items_subtotal_price | money }}</dd>
+          </div>
+          
+          {%- for discount in order.discounts -%}
+            <div>
+              <dt>{{ discount.code }}</dt>
+              <dd>-{{ discount.savings | money }}</dd>
+            </div>
+          {%- endfor -%}
+          
+          {%- for shipping_method in order.shipping_methods -%}
+            <div>
+              <dt>{{ shipping_method.title }}</dt>
+              <dd>{{ shipping_method.price | money }}</dd>
+            </div>
+          {%- endfor -%}
+          
+          <div>
+            <dt>{{ 'cart.general.tax' | t | default: 'Tax' }}</dt>
+            <dd>{{ order.tax_price | money }}</dd>
+          </div>
+          
+          <div class="customer-order__total">
+            <dt>{{ 'cart.general.total' | t | default: 'Total' }}</dt>
+            <dd>{{ order.total_price | money }}</dd>
+          </div>
+        </dl>
+        
+        <h3 class="h5">{{ 'customer.orders.billing_address' | t | default: 'Billing Address' }}</h3>
+        <address>{{ order.billing_address | format_address }}</address>
+        
+        <h3 class="h5">{{ 'customer.orders.shipping_address' | t | default: 'Shipping Address' }}</h3>
+        <address>{{ order.shipping_address | format_address }}</address>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .customer-section__back {
+    display: inline-block;
+    margin-bottom: var(--space-lg);
+    font-size: var(--font-size-sm);
+  }
+  
+  .customer-order__header {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-md);
+    margin-bottom: var(--space-xl);
+    flex-wrap: wrap;
+  }
+  
+  .customer-order__header time {
+    color: var(--color-text-secondary);
+  }
+  
+  .customer-order__grid {
+    display: grid;
+    gap: var(--space-xl);
+  }
+  
+  @media (min-width: 992px) {
+    .customer-order__grid {
+      grid-template-columns: 2fr 1fr;
+    }
+  }
+  
+  .customer-order__table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--font-size-sm);
+  }
+  
+  .customer-order__table th,
+  .customer-order__table td {
+    padding: var(--space-sm);
+    text-align: left;
+    border-bottom: 1px solid var(--color-border);
+  }
+  
+  .customer-order__item-image img {
+    border-radius: var(--border-radius);
+  }
+  
+  .customer-order__summary h2 {
+    margin-bottom: var(--space-md);
+  }
+  
+  .customer-order__totals > div {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--space-sm) 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+  
+  .customer-order__total dt,
+  .customer-order__total dd {
+    font-weight: 600;
+    font-size: var(--font-size-lg);
+  }
+  
+  .customer-order__summary h3 {
+    margin-top: var(--space-lg);
+    margin-bottom: var(--space-sm);
+  }
+  
+  .customer-order__summary address {
+    font-style: normal;
+    font-size: var(--font-size-sm);
+    line-height: 1.6;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Customer order",
+  "tag": "section",
+  "class": "section-main-customers-order",
+  "settings": []
+}
+{% endschema %}

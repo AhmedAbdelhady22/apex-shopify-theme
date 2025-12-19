@@ -1,0 +1,37 @@
+<section class="main-404 section">
+  <div class="container">
+    <div class="main-404__content">
+      <h1 class="main-404__title h1">{{ 'general.404.title' | t }}</h1>
+      <p class="main-404__text">{{ 'general.404.subheading' | t }}</p>
+      <a href="{{ routes.root_url }}" class="btn btn--primary">{{ 'general.404.button' | t }}</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .main-404__content {
+    text-align: center;
+    padding: var(--space-4xl) 0;
+  }
+  
+  .main-404__title {
+    margin-bottom: var(--space-md);
+    font-size: clamp(5rem, 10vw, 10rem);
+    color: var(--color-border);
+  }
+  
+  .main-404__text {
+    margin-bottom: var(--space-lg);
+    font-size: var(--font-size-lg);
+    color: var(--color-text-secondary);
+  }
+</style>
+
+{% schema %}
+{
+  "name": "404 page",
+  "tag": "section",
+  "class": "section-main-404",
+  "settings": []
+}
+{% endschema %}

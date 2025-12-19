@@ -1,0 +1,60 @@
+{
+    "sections": {
+        "hero": {
+            "type": "hero",
+            "settings": {
+                "heading": "Elevate Your Style",
+                "subheading": "New Collection",
+                "text": "<p>Discover our latest arrivals, designed for those who appreciate exceptional quality and timeless elegance.</p>",
+                "button_label": "Shop Now",
+                "button_link": "shopify://collections/all",
+                "height": 80,
+                "overlay_opacity": 30,
+                "content_position": "center-center",
+                "text_alignment": "center",
+                "text_color": "#FFFFFF"
+            }
+        },
+        "featured-collection": {
+            "type": "featured-collection",
+            "settings": {
+                "heading": "Featured Products",
+                "products_to_show": 4,
+                "link_text": "View all",
+                "show_view_all": true
+            }
+        },
+        "image-with-text": {
+            "type": "image-with-text",
+            "settings": {
+                "heading": "Our Story",
+                "text": "<p>We believe in creating products that stand the test of time. Each piece is thoughtfully designed with attention to detail and crafted from the finest materials.</p>",
+                "button_label": "Learn More",
+                "button_link": "shopify://pages/about"
+            }
+        },
+        "featured-collection-2": {
+            "type": "featured-collection",
+            "settings": {
+                "heading": "Best Sellers",
+                "products_to_show": 4,
+                "link_text": "View all",
+                "show_view_all": true
+            }
+        },
+        "newsletter": {
+            "type": "newsletter",
+            "settings": {
+                "heading": "Join Our Community",
+                "text": "Subscribe to receive exclusive updates, early access to new collections, and special offers."
+            }
+        }
+    },
+    "order": [
+        "hero",
+        "featured-collection",
+        "image-with-text",
+        "featured-collection-2",
+        "newsletter"
+    ]
+}

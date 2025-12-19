@@ -1,0 +1,135 @@
+/* ===============================================
+   APEX THEME - SEARCH SECTION STYLES
+   =============================================== */
+
+.main-search__header {
+    margin-bottom: var(--space-lg);
+    text-align: center;
+}
+
+.main-search__form {
+    max-width: 600px;
+    margin: 0 auto var(--space-2xl);
+}
+
+.main-search__form .search-input {
+    display: flex;
+    gap: var(--space-sm);
+}
+
+.main-search__form .form-input {
+    flex-grow: 1;
+    padding-left: 2.75rem;
+}
+
+@media (max-width: 575px) {
+    .main-search__form .search-input {
+        flex-direction: column;
+    }
+
+    .main-search__form .form-input {
+        padding-left: 1rem;
+    }
+
+    .main-search__form .search-input__icon {
+        display: none;
+    }
+}
+
+.main-search__results {
+    display: grid;
+    gap: var(--space-lg);
+    grid-template-columns: repeat(2, 1fr);
+}
+
+@media (min-width: 768px) {
+    .main-search__results {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (min-width: 1200px) {
+    .main-search__results {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+.main-search__result--article,
+.main-search__result--page {
+    grid-column: span 2;
+}
+
+@media (min-width: 768px) {
+
+    .main-search__result--article,
+    .main-search__result--page {
+        grid-column: span 1;
+    }
+}
+
+/* Search Result Card (for non-products) */
+.search-result-card {
+    display: flex;
+    gap: var(--space-md);
+    padding: var(--space-md);
+    background-color: var(--color-surface);
+    border-radius: var(--border-radius);
+}
+
+.search-result-card__image {
+    flex-shrink: 0;
+    width: 80px;
+    height: 80px;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+}
+
+.search-result-card__image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.search-result-card__content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+}
+
+.search-result-card__type {
+    font-size: var(--font-size-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-accent);
+}
+
+.search-result-card__title {
+    font-size: var(--font-size-base);
+    margin: 0;
+}
+
+.search-result-card__title a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.search-result-card__title a:hover {
+    text-decoration: underline;
+}
+
+.search-result-card__excerpt {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    margin: 0;
+    line-height: 1.5;
+}
+
+.main-search__empty {
+    text-align: center;
+    padding: var(--space-3xl) 0;
+}
+
+.main-search__empty p {
+    margin-bottom: var(--space-lg);
+    color: var(--color-text-secondary);
+}

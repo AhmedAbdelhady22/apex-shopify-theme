@@ -1,0 +1,34 @@
+{%- comment -%}
+  Skip Links Snippet
+  Provides keyboard users quick access to main content
+{%- endcomment -%}
+
+<a class="skip-link" href="#MainContent">
+  {{ 'accessibility.skip_to_content' | t }}
+</a>
+<a class="skip-link" href="#footer">
+  {{ 'accessibility.skip_to_footer' | t | default: 'Skip to footer' }}
+</a>
+
+<style>
+  .skip-link {
+    position: absolute;
+    top: -100%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    padding: var(--space-sm) var(--space-lg);
+    background-color: var(--color-primary);
+    color: var(--color-background);
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: var(--border-radius);
+    transition: top 0.2s ease;
+  }
+  
+  .skip-link:focus {
+    top: var(--space-md);
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+</style>

@@ -1,0 +1,22 @@
+{%- comment -%}
+  Font Loading Snippet
+  Optimizes font loading with preconnect and preload
+  
+  Accepts:
+  - font: {Object} Font object from settings
+{%- endcomment -%}
+
+{%- unless font == blank -%}
+  {%- assign font_styles = font | font_modify: 'weight', 'bold' | font_modify: 'style', 'italic' -%}
+  
+  {%- comment -%} Preload the main font file {%- endcomment -%}
+  {{ font | font_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+  
+  {%- comment -%} Add font-face declarations {%- endcomment -%}
+  <style>
+    {{ font | font_face: font_display: 'swap' }}
+    {%- if font_styles -%}
+      {{ font_styles | font_face: font_display: 'swap' }}
+    {%- endif -%}
+  </style>
+{%- endunless -%}

@@ -1,0 +1,19 @@
+{%- comment -%}
+  Product Card Placeholder
+  For use when no product is available (e.g., in theme editor)
+{%- endcomment -%}
+
+<article class="card card--skeleton">
+  <div class="card__media card__media--{{ settings.card_image_ratio }}">
+    <div class="card__placeholder">
+      {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+    </div>
+  </div>
+  
+  <div class="card__content">
+    <h3 class="card__title">Product Title</h3>
+    <div class="card__price">
+      <span class="card__price-regular">$0.00</span>
+    </div>
+  </div>
+</article>

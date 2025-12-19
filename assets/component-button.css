@@ -1,0 +1,188 @@
+/* ===============================================
+   APEX THEME - BUTTON COMPONENT
+   =============================================== */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-sm);
+    min-height: 48px;
+    padding: 0.875rem 2rem;
+    font-family: var(--font-body);
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    border: 2px solid transparent;
+    border-radius: var(--border-radius-button);
+    cursor: pointer;
+    transition: all var(--duration-short) ease;
+}
+
+.btn:disabled,
+.btn.is-disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/* Primary Button (Solid) */
+.btn--primary {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-background);
+}
+
+.btn--primary:hover,
+.btn--primary:focus {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+.btn--primary:active {
+    transform: translateY(0);
+}
+
+/* Secondary Button (Outline) */
+.btn--secondary {
+    background-color: transparent;
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+
+.btn--secondary:hover,
+.btn--secondary:focus {
+    background-color: var(--color-primary);
+    color: var(--color-background);
+}
+
+/* Tertiary Button (Text) */
+.btn--tertiary {
+    padding-left: 0;
+    padding-right: 0;
+    min-height: auto;
+    background-color: transparent;
+    border-color: transparent;
+    color: var(--color-text);
+}
+
+.btn--tertiary::after {
+    content: '';
+    position: absolute;
+    bottom: 0.75rem;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background-color: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform var(--duration-default) var(--ease-out);
+}
+
+.btn--tertiary:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+/* Accent Button */
+.btn--accent {
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-background);
+}
+
+.btn--accent:hover,
+.btn--accent:focus {
+    opacity: 0.9;
+}
+
+/* Size Variants */
+.btn--sm {
+    min-height: 40px;
+    padding: 0.625rem 1.25rem;
+    font-size: var(--font-size-xs);
+}
+
+.btn--lg {
+    min-height: 56px;
+    padding: 1rem 2.5rem;
+    font-size: var(--font-size-base);
+}
+
+.btn--full {
+    width: 100%;
+}
+
+/* Icon Button */
+.btn--icon {
+    min-width: 48px;
+    padding: 0;
+    aspect-ratio: 1;
+}
+
+.btn--icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* Loading State */
+.btn.is-loading {
+    position: relative;
+    color: transparent;
+    pointer-events: none;
+}
+
+.btn.is-loading::after {
+    content: '';
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border: 2px solid currentColor;
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+}
+
+.btn--primary.is-loading::after,
+.btn--accent.is-loading::after {
+    border-color: var(--color-background);
+    border-top-color: transparent;
+}
+
+/* Uppercase Option */
+.btn--uppercase {
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+/* Shopify Dynamic Checkout Buttons */
+.shopify-payment-button {
+    margin-top: var(--space-sm);
+}
+
+.shopify-payment-button__button {
+    border-radius: var(--border-radius-button) !important;
+    min-height: 48px !important;
+}
+
+.shopify-payment-button__button--unbranded {
+    background-color: var(--color-text) !important;
+    color: var(--color-background) !important;
+}
+
+/* Button Group */
+.btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+}
+
+.btn-group--vertical {
+    flex-direction: column;
+}
+
+.btn-group--center {
+    justify-content: center;
+}

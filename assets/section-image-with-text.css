@@ -1,0 +1,70 @@
+/* ===============================================
+   APEX THEME - IMAGE WITH TEXT SECTION
+   =============================================== */
+
+.image-with-text__grid {
+    display: grid;
+    gap: var(--space-xl);
+    align-items: center;
+}
+
+@media (min-width: 992px) {
+    .image-with-text__grid {
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-3xl);
+    }
+}
+
+.image-with-text--reverse .image-with-text__media {
+    order: 2;
+}
+
+.image-with-text__media {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--border-radius);
+}
+
+.image-with-text__image {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.image-with-text__placeholder {
+    background-color: var(--color-surface);
+    aspect-ratio: 4/3;
+}
+
+.image-with-text__placeholder svg {
+    width: 100%;
+    height: 100%;
+}
+
+.image-with-text__content {
+    padding: var(--space-lg) 0;
+}
+
+@media (min-width: 992px) {
+    .image-with-text__content {
+        padding: var(--space-2xl) 0;
+    }
+}
+
+.image-with-text__subheading {
+    margin-bottom: var(--space-sm);
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-accent);
+}
+
+.image-with-text__heading {
+    margin-bottom: var(--space-md);
+}
+
+.image-with-text__text {
+    margin-bottom: var(--space-lg);
+    color: var(--color-text-secondary);
+}

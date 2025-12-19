@@ -1,0 +1,43 @@
+/* ===============================================
+   APEX THEME - NEWSLETTER SECTION
+   =============================================== */
+
+.newsletter-section {
+    background-color: var(--newsletter-bg, var(--color-surface));
+    color: var(--newsletter-text, var(--color-text));
+}
+
+.newsletter-section__inner {
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.newsletter-section__heading {
+    margin-bottom: var(--space-sm);
+}
+
+.newsletter-section__text {
+    margin-bottom: var(--space-lg);
+    color: var(--color-text-secondary);
+}
+
+.newsletter-section__form {
+    max-width: 480px;
+    margin: 0 auto;
+}
+
+.newsletter-form__group {
+    display: flex;
+    gap: var(--space-sm);
+}
+
+.newsletter-form__group .form-input {
+    flex-grow: 1;
+}
+
+@media (max-width: 575px) {
+    .newsletter-form__group {
+        flex-direction: column;
+    }
+}

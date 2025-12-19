@@ -1,0 +1,90 @@
+{%- comment -%}
+  Country Selector Snippet
+  Renders a country/region selector for localization
+{%- endcomment -%}
+
+{%- form 'localization', id: 'FooterCountryForm', class: 'localization-form' -%}
+  <div class="localization-selector">
+    <label class="localization-selector__label" for="FooterCountrySelect">
+      {{ 'general.localization.country_label' | t | default: 'Country/region' }}
+    </label>
+    <div class="localization-selector__wrapper">
+      <select 
+        id="FooterCountrySelect"
+        class="localization-selector__select"
+        name="country_code"
+        aria-describedby="FooterCountryLabel"
+      >
+        {%- for country in localization.available_countries -%}
+          <option 
+            value="{{ country.iso_code }}"
+            {% if country.iso_code == localization.country.iso_code %}selected{% endif %}
+          >
+            {{ country.name }} ({{ country.currency.iso_code }} {{ country.currency.symbol }})
+          </option>
+        {%- endfor -%}
+      </select>
+      <span class="localization-selector__icon">
+        {% render 'icon-chevron-down' %}
+      </span>
+    </div>
+    <noscript>
+      <button type="submit" class="btn btn--sm">{{ 'general.localization.update' | t | default: 'Update' }}</button>
+    </noscript>
+  </div>
+{%- endform -%}
+
+<script>
+  document.getElementById('FooterCountrySelect')?.addEventListener('change', function() {
+    this.closest('form').submit();
+  });
+</script>
+
+<style>
+  .localization-selector {
+    position: relative;
+  }
+  
+  .localization-selector__label {
+    display: block;
+    margin-bottom: var(--space-xs);
+    font-size: var(--font-size-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  
+  .localization-selector__wrapper {
+    position: relative;
+    display: inline-block;
+  }
+  
+  .localization-selector__select {
+    appearance: none;
+    background: transparent;
+    border: 1px solid currentColor;
+    border-radius: var(--border-radius);
+    padding: var(--space-xs) var(--space-xl) var(--space-xs) var(--space-sm);
+    font-size: var(--font-size-sm);
+    color: inherit;
+    cursor: pointer;
+    min-width: 150px;
+  }
+  
+  .localization-selector__select:focus {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+  
+  .localization-selector__icon {
+    position: absolute;
+    right: var(--space-sm);
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+  
+  .localization-selector__icon svg {
+    width: 12px;
+    height: 12px;
+  }
+</style>

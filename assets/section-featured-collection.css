@@ -1,0 +1,88 @@
+/* ===============================================
+   APEX THEME - FEATURED COLLECTION STYLES
+   =============================================== */
+
+.featured-collection__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-md);
+    margin-bottom: var(--space-xl);
+}
+
+.featured-collection__heading {
+    margin: 0;
+}
+
+.featured-collection__link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    color: var(--color-text);
+}
+
+.featured-collection__link svg {
+    transition: transform var(--duration-short) ease;
+}
+
+.featured-collection__link:hover svg {
+    transform: translateX(4px);
+}
+
+.featured-collection__footer {
+    margin-top: var(--space-xl);
+    text-align: center;
+}
+
+/* Animation stagger for product grid */
+.product-grid[data-animate] .card {
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.product-grid[data-animate].is-visible .card {
+    animation: fadeUp 0.5s var(--ease-out) forwards;
+}
+
+.product-grid[data-animate].is-visible .card:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.product-grid[data-animate].is-visible .card:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.product-grid[data-animate].is-visible .card:nth-child(3) {
+    animation-delay: 0.2s;
+}
+
+.product-grid[data-animate].is-visible .card:nth-child(4) {
+    animation-delay: 0.25s;
+}
+
+.product-grid[data-animate].is-visible .card:nth-child(5) {
+    animation-delay: 0.3s;
+}
+
+.product-grid[data-animate].is-visible .card:nth-child(6) {
+    animation-delay: 0.35s;
+}
+
+.product-grid[data-animate].is-visible .card:nth-child(7) {
+    animation-delay: 0.4s;
+}
+
+.product-grid[data-animate].is-visible .card:nth-child(8) {
+    animation-delay: 0.45s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .product-grid[data-animate] .card {
+        opacity: 1;
+        transform: none;
+        animation: none;
+    }
+}

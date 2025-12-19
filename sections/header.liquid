@@ -1,0 +1,377 @@
+{{ 'section-header.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .header-section {
+    --header-background: {{ section.settings.background_color }};
+    --header-text: {{ section.settings.text_color }};
+  }
+{%- endstyle -%}
+
+<header class="header-section" data-header>
+  <div class="header__wrapper">
+    <div class="container">
+      <div class="header__inner">
+        
+        {%- comment -%} Mobile menu toggle {%- endcomment -%}
+        <button 
+          class="header__menu-toggle hide-desktop" 
+          aria-label="{{ 'header.menu' | t }}"
+          aria-expanded="false"
+          aria-controls="MobileMenu"
+          data-mobile-menu-toggle
+        >
+          {% render 'icon-menu' %}
+        </button>
+
+        {%- comment -%} Logo {%- endcomment -%}
+        <div class="header__logo">
+          {%- if settings.logo != blank -%}
+            <a href="{{ routes.root_url }}" class="header__logo-link">
+              <img 
+                src="{{ settings.logo | image_url: width: 400 }}"
+                alt="{{ shop.name }}"
+                width="{{ settings.logo_width }}"
+                height="auto"
+                loading="eager"
+                class="header__logo-image"
+              >
+            </a>
+          {%- else -%}
+            <a href="{{ routes.root_url }}" class="header__logo-text h4">
+              {{ shop.name }}
+            </a>
+          {%- endif -%}
+        </div>
+
+        {%- comment -%} Desktop Navigation {%- endcomment -%}
+        <nav class="header__nav hide-mobile" role="navigation" aria-label="Main navigation">
+          <ul class="header__menu" role="list">
+            {%- for link in section.settings.menu.links -%}
+              <li class="header__menu-item{% if link.links.size > 0 %} has-dropdown{% endif %}">
+                {%- if link.links.size > 0 -%}
+                  <button 
+                    class="header__menu-link header__menu-link--parent"
+                    aria-expanded="false"
+                    aria-controls="Dropdown-{{ forloop.index }}"
+                  >
+                    {{ link.title }}
+                    {% render 'icon-chevron-down' %}
+                  </button>
+                  
+                  {%- comment -%} Mega Menu / Dropdown {%- endcomment -%}
+                  <div class="header__dropdown" id="Dropdown-{{ forloop.index }}">
+                    <div class="header__dropdown-inner">
+                      {%- if section.settings.enable_mega_menu and link.links.first.links.size > 0 -%}
+                        {%- comment -%} Mega Menu with columns {%- endcomment -%}
+                        <div class="mega-menu">
+                          <div class="container">
+                            <div class="mega-menu__columns">
+                              {%- for child_link in link.links -%}
+                                <div class="mega-menu__column">
+                                  <span class="mega-menu__heading">{{ child_link.title }}</span>
+                                  <ul class="mega-menu__links" role="list">
+                                    {%- for grandchild_link in child_link.links -%}
+                                      <li>
+                                        <a href="{{ grandchild_link.url }}" class="mega-menu__link">
+                                          {{ grandchild_link.title }}
+                                        </a>
+                                      </li>
+                                    {%- endfor -%}
+                                  </ul>
+                                </div>
+                              {%- endfor -%}
+                            </div>
+                          </div>
+                        </div>
+                      {%- else -%}
+                        {%- comment -%} Simple dropdown {%- endcomment -%}
+                        <ul class="header__dropdown-menu" role="list">
+                          {%- for child_link in link.links -%}
+                            <li>
+                              <a href="{{ child_link.url }}" class="header__dropdown-link">
+                                {{ child_link.title }}
+                              </a>
+                            </li>
+                          {%- endfor -%}
+                        </ul>
+                      {%- endif -%}
+                    </div>
+                  </div>
+                {%- else -%}
+                  <a href="{{ link.url }}" class="header__menu-link">
+                    {{ link.title }}
+                  </a>
+                {%- endif -%}
+              </li>
+            {%- endfor -%}
+          </ul>
+        </nav>
+
+        {%- comment -%} Header actions (search, account, cart) {%- endcomment -%}
+        <div class="header__actions">
+          {%- comment -%} Search {%- endcomment -%}
+          <button 
+            class="header__action-btn" 
+            aria-label="{{ 'header.search' | t }}"
+            data-search-toggle
+          >
+            {% render 'icon-search' %}
+          </button>
+
+          {%- comment -%} Account {%- endcomment -%}
+          {%- if shop.customer_accounts_enabled -%}
+            <a 
+              href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}"
+              class="header__action-btn hide-mobile"
+              aria-label="{{ 'header.account' | t }}"
+            >
+              {% render 'icon-account' %}
+            </a>
+          {%- endif -%}
+
+          {%- comment -%} Cart {%- endcomment -%}
+          <a 
+            href="{{ routes.cart_url }}"
+            class="header__action-btn header__cart-btn"
+            aria-label="{{ 'header.cart' | t }}"
+            data-cart-toggle
+          >
+            {% render 'icon-cart' %}
+            <span class="header__cart-count{% if cart.item_count == 0 %} is-hidden{% endif %}" data-cart-count>
+              {{ cart.item_count }}
+            </span>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  {%- comment -%} Mobile Navigation Drawer {%- endcomment -%}
+  <apex-drawer id="MobileMenu" class="mobile-menu" aria-label="Mobile menu">
+    <div class="mobile-menu__header">
+      <span class="mobile-menu__title h5">{{ 'header.menu' | t }}</span>
+      <button class="mobile-menu__close" aria-label="{{ 'accessibility.close' | t }}" data-mobile-menu-close>
+        {% render 'icon-close' %}
+      </button>
+    </div>
+    
+    <nav class="mobile-menu__nav">
+      <ul class="mobile-menu__list" role="list">
+        {%- for link in section.settings.menu.links -%}
+          <li class="mobile-menu__item">
+            {%- if link.links.size > 0 -%}
+              <apex-collapsible class="mobile-menu__collapsible">
+                <button class="mobile-menu__link" data-collapsible-trigger aria-expanded="false">
+                  {{ link.title }}
+                  {% render 'icon-chevron-down' %}
+                </button>
+                <div class="mobile-menu__submenu" data-collapsible-content>
+                  <ul role="list">
+                    {%- for child_link in link.links -%}
+                      <li>
+                        <a href="{{ child_link.url }}" class="mobile-menu__sublink">
+                          {{ child_link.title }}
+                        </a>
+                      </li>
+                    {%- endfor -%}
+                  </ul>
+                </div>
+              </apex-collapsible>
+            {%- else -%}
+              <a href="{{ link.url }}" class="mobile-menu__link">
+                {{ link.title }}
+              </a>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+
+    {%- comment -%} Mobile menu footer {%- endcomment -%}
+    <div class="mobile-menu__footer">
+      {%- if shop.customer_accounts_enabled -%}
+        <a href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}" class="mobile-menu__footer-link">
+          {% render 'icon-account' %}
+          {%- if customer -%}
+            {{ 'header.account' | t }}
+          {%- else -%}
+            {{ 'header.log_in' | t }}
+          {%- endif -%}
+        </a>
+      {%- endif -%}
+    </div>
+  </apex-drawer>
+
+  {%- comment -%} Search Modal {%- endcomment -%}
+  <apex-modal id="SearchModal" class="search-modal">
+    <div class="search-modal__inner">
+      <button class="search-modal__close" data-close-modal aria-label="{{ 'accessibility.close' | t }}">
+        {% render 'icon-close' %}
+      </button>
+      
+      <form action="{{ routes.search_url }}" method="get" role="search" class="search-modal__form">
+        <div class="search-input">
+          <span class="search-input__icon">{% render 'icon-search' %}</span>
+          <input 
+            type="search"
+            name="q"
+            class="form-input"
+            placeholder="{{ 'general.search.placeholder' | t }}"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            spellcheck="false"
+            data-predictive-search-input
+          >
+          <input type="hidden" name="type" value="product,article,page">
+        </div>
+        
+        {%- if settings.predictive_search_enabled -%}
+          <div class="predictive-search" data-predictive-search-results></div>
+        {%- endif -%}
+      </form>
+    </div>
+  </apex-modal>
+</header>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const header = document.querySelector('[data-header]');
+    const mobileMenuToggle = document.querySelector('[data-mobile-menu-toggle]');
+    const mobileMenu = document.getElementById('MobileMenu');
+    const mobileMenuClose = document.querySelector('[data-mobile-menu-close]');
+    const searchToggle = document.querySelector('[data-search-toggle]');
+    const searchModal = document.getElementById('SearchModal');
+    const cartToggle = document.querySelector('[data-cart-toggle]');
+    
+    // Mobile menu
+    mobileMenuToggle?.addEventListener('click', () => {
+      mobileMenu?.open();
+      mobileMenuToggle.setAttribute('aria-expanded', 'true');
+    });
+    
+    mobileMenuClose?.addEventListener('click', () => {
+      mobileMenu?.close();
+      mobileMenuToggle?.setAttribute('aria-expanded', 'false');
+    });
+    
+    mobileMenu?.addEventListener('drawer:close', () => {
+      mobileMenuToggle?.setAttribute('aria-expanded', 'false');
+    });
+    
+    // Search modal
+    searchToggle?.addEventListener('click', () => {
+      searchModal?.open();
+      setTimeout(() => {
+        searchModal?.querySelector('input')?.focus();
+      }, 100);
+    });
+    
+    // Cart toggle (drawer or page)
+    cartToggle?.addEventListener('click', (e) => {
+      if ('{{ settings.cart_type }}' === 'drawer') {
+        e.preventDefault();
+        const cartDrawer = document.getElementById('CartDrawer');
+        cartDrawer?.open();
+      }
+    });
+    
+    // Sticky header
+    if (header && {{ section.settings.sticky_header | json }}) {
+      let lastScroll = 0;
+      const headerHeight = header.offsetHeight;
+      
+      window.addEventListener('scroll', Apex.throttle(() => {
+        const currentScroll = window.scrollY;
+        
+        if (currentScroll > headerHeight) {
+          header.classList.add('is-scrolled');
+          
+          if (currentScroll > lastScroll) {
+            header.classList.add('is-hidden');
+          } else {
+            header.classList.remove('is-hidden');
+          }
+        } else {
+          header.classList.remove('is-scrolled', 'is-hidden');
+        }
+        
+        lastScroll = currentScroll;
+      }, 100));
+    }
+    
+    // Desktop dropdown menus
+    const menuItems = document.querySelectorAll('.header__menu-item.has-dropdown');
+    
+    menuItems.forEach(item => {
+      const trigger = item.querySelector('.header__menu-link--parent');
+      const dropdown = item.querySelector('.header__dropdown');
+      
+      let timeout;
+      
+      item.addEventListener('mouseenter', () => {
+        clearTimeout(timeout);
+        trigger?.setAttribute('aria-expanded', 'true');
+        dropdown?.classList.add('is-open');
+      });
+      
+      item.addEventListener('mouseleave', () => {
+        timeout = setTimeout(() => {
+          trigger?.setAttribute('aria-expanded', 'false');
+          dropdown?.classList.remove('is-open');
+        }, 150);
+      });
+      
+      // Keyboard support
+      trigger?.addEventListener('click', () => {
+        const isOpen = trigger.getAttribute('aria-expanded') === 'true';
+        trigger.setAttribute('aria-expanded', !isOpen);
+        dropdown?.classList.toggle('is-open');
+      });
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Header",
+  "class": "section-header",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_mega_menu",
+      "label": "Enable mega menu for nested links",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "sticky_header",
+      "label": "Enable sticky header",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#1A1A1A"
+    }
+  ]
+}
+{% endschema %}

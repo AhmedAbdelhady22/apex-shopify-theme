@@ -1,0 +1,125 @@
+<section class="customer-section section--sm">
+  <div class="container">
+    <header class="customer-account__header">
+      <h1 class="h2">{{ 'customer.account.title' | t }}</h1>
+      <a href="{{ routes.account_logout_url }}" class="btn btn--secondary btn--sm">{{ 'customer.account.logout' | t }}</a>
+    </header>
+    
+    <div class="customer-account__grid">
+      <div class="customer-account__orders">
+        <h2 class="h4">{{ 'customer.orders.title' | t }}</h2>
+        
+        {%- if customer.orders.size > 0 -%}
+          <table class="customer-account__table">
+            <thead>
+              <tr>
+                <th>{{ 'customer.orders.order_number' | t }}</th>
+                <th>{{ 'customer.orders.date' | t }}</th>
+                <th>{{ 'customer.orders.payment_status' | t }}</th>
+                <th>{{ 'customer.orders.fulfillment_status' | t }}</th>
+                <th>{{ 'customer.orders.total' | t }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {%- for order in customer.orders -%}
+                <tr>
+                  <td><a href="{{ order.customer_url }}">{{ order.name }}</a></td>
+                  <td>{{ order.created_at | date: format: 'abbreviated_date' }}</td>
+                  <td>{{ order.financial_status_label }}</td>
+                  <td>{{ order.fulfillment_status_label }}</td>
+                  <td>{{ order.total_price | money }}</td>
+                </tr>
+              {%- endfor -%}
+            </tbody>
+          </table>
+        {%- else -%}
+          <p class="customer-account__empty">{{ 'customer.orders.none' | t }}</p>
+        {%- endif -%}
+      </div>
+      
+      <div class="customer-account__details">
+        <h2 class="h4">{{ 'customer.account.details' | t }}</h2>
+        <p>{{ customer.name }}</p>
+        <p>{{ customer.email }}</p>
+        
+        <h3 class="h5">{{ 'customer.addresses.default' | t | default: 'Default Address' }}</h3>
+        {%- if customer.default_address -%}
+          <address>{{ customer.default_address | format_address }}</address>
+        {%- else -%}
+          <p>{{ 'customer.addresses.no_default' | t | default: 'No default address' }}</p>
+        {%- endif -%}
+        
+        <a href="{{ routes.account_addresses_url }}" class="btn btn--secondary btn--sm">{{ 'customer.addresses.add_new' | t }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .customer-account__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-xl);
+  }
+  
+  .customer-account__grid {
+    display: grid;
+    gap: var(--space-xl);
+  }
+  
+  @media (min-width: 992px) {
+    .customer-account__grid {
+      grid-template-columns: 2fr 1fr;
+    }
+  }
+  
+  .customer-account__orders h2,
+  .customer-account__details h2 {
+    margin-bottom: var(--space-lg);
+  }
+  
+  .customer-account__table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--font-size-sm);
+  }
+  
+  .customer-account__table th,
+  .customer-account__table td {
+    padding: var(--space-sm);
+    text-align: left;
+    border-bottom: 1px solid var(--color-border);
+  }
+  
+  .customer-account__table th {
+    font-weight: 600;
+  }
+  
+  .customer-account__table a {
+    color: var(--color-primary);
+  }
+  
+  .customer-account__empty {
+    color: var(--color-text-secondary);
+  }
+  
+  .customer-account__details address {
+    font-style: normal;
+    margin-bottom: var(--space-md);
+  }
+  
+  .customer-account__details h3 {
+    margin-top: var(--space-lg);
+    margin-bottom: var(--space-sm);
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Customer account",
+  "tag": "section",
+  "class": "section-main-customers-account",
+  "settings": []
+}
+{% endschema %}

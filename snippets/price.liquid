@@ -1,0 +1,85 @@
+{%- comment -%}
+  Price Snippet
+  
+  Accepts:
+  - product: {Object} Product Liquid object
+  - use_variant: {Boolean} Use selected variant price (default: false)
+{%- endcomment -%}
+
+{%- liquid
+  if use_variant
+    assign target = product.selected_or_first_available_variant
+  else
+    assign target = product
+  endif
+  
+  assign on_sale = false
+  if target.compare_at_price > target.price
+    assign on_sale = true
+  endif
+-%}
+
+<div class="price{% if on_sale %} price--on-sale{% endif %}{% unless target.available %} price--sold-out{% endunless %}">
+  {%- if target.price_varies -%}
+    <span class="price__from">{{ 'products.product.price.from' | t }}</span>
+  {%- endif -%}
+  
+  <span class="price__regular{% if on_sale %} visually-hidden{% endif %}">
+    {{ target.price | money }}
+  </span>
+  
+  {%- if on_sale -%}
+    <span class="price__sale">{{ target.price | money }}</span>
+    <s class="price__compare">{{ target.compare_at_price | money }}</s>
+  {%- endif -%}
+  
+  {%- if target.unit_price_measurement -%}
+    <span class="price__unit">
+      <span class="visually-hidden">{{ 'products.product.price.unit_price' | t }}</span>
+      {{ target.unit_price | money }}
+      <span aria-hidden="true">/</span>
+      {%- if target.unit_price_measurement.reference_value != 1 -%}
+        {{ target.unit_price_measurement.reference_value }}
+      {%- endif -%}
+      {{ target.unit_price_measurement.reference_unit }}
+    </span>
+  {%- endif -%}
+</div>
+
+<style>
+  .price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem;
+    font-size: var(--font-size-lg);
+  }
+  
+  .price__from {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+  }
+  
+  .price__regular {
+    font-weight: 600;
+  }
+  
+  .price__sale {
+    font-weight: 600;
+    color: var(--color-accent);
+  }
+  
+  .price__compare {
+    color: var(--color-text-secondary);
+  }
+  
+  .price__unit {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+  }
+  
+  .price--sold-out .price__regular,
+  .price--sold-out .price__sale {
+    opacity: 0.6;
+  }
+</style>

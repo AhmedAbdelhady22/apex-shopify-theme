@@ -1,0 +1,42 @@
+{%- comment -%}
+  Language Selector Snippet
+  Renders a language selector for localization
+{%- endcomment -%}
+
+{%- form 'localization', id: 'FooterLanguageForm', class: 'localization-form' -%}
+  <div class="localization-selector">
+    <label class="localization-selector__label" for="FooterLanguageSelect">
+      {{ 'general.localization.language_label' | t | default: 'Language' }}
+    </label>
+    <div class="localization-selector__wrapper">
+      <select 
+        id="FooterLanguageSelect"
+        class="localization-selector__select"
+        name="locale_code"
+        aria-describedby="FooterLanguageLabel"
+      >
+        {%- for language in localization.available_languages -%}
+          <option 
+            value="{{ language.iso_code }}"
+            lang="{{ language.iso_code }}"
+            {% if language.iso_code == localization.language.iso_code %}selected{% endif %}
+          >
+            {{ language.endonym_name | capitalize }}
+          </option>
+        {%- endfor -%}
+      </select>
+      <span class="localization-selector__icon">
+        {% render 'icon-chevron-down' %}
+      </span>
+    </div>
+    <noscript>
+      <button type="submit" class="btn btn--sm">{{ 'general.localization.update' | t | default: 'Update' }}</button>
+    </noscript>
+  </div>
+{%- endform -%}
+
+<script>
+  document.getElementById('FooterLanguageSelect')?.addEventListener('change', function() {
+    this.closest('form').submit();
+  });
+</script>

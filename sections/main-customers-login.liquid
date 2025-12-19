@@ -1,0 +1,131 @@
+<section class="customer-section section--sm">
+  <div class="container">
+    <div class="customer-section__grid">
+      <div class="customer-section__form">
+        <h1 class="customer-section__title h2">{{ 'customer.login.title' | t }}</h1>
+        
+        {%- form 'customer_login', class: 'customer-form' -%}
+          {%- if form.errors -%}
+            <div class="form-error" role="alert">{{ form.errors | default_errors }}</div>
+          {%- endif -%}
+          
+          <div class="form-group">
+            <label for="CustomerEmail" class="form-label">{{ 'customer.login.email' | t }}</label>
+            <input type="email" name="customer[email]" id="CustomerEmail" class="form-input" autocomplete="email" autocapitalize="off" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="CustomerPassword" class="form-label">{{ 'customer.login.password' | t }}</label>
+            <input type="password" name="customer[password]" id="CustomerPassword" class="form-input" autocomplete="current-password" required>
+          </div>
+          
+          <div class="customer-form__actions">
+            <button type="submit" class="btn btn--primary btn--full">{{ 'customer.login.submit' | t }}</button>
+            <a href="#recover" class="customer-form__link link" data-recover-toggle>{{ 'customer.login.forgot_password' | t }}</a>
+          </div>
+        {%- endform -%}
+        
+        <div class="customer-section__recover" id="RecoverForm">
+          <h2 class="h3">{{ 'customer.reset_password.title' | t }}</h2>
+          
+          {%- form 'recover_customer_password', class: 'customer-form' -%}
+            {%- if form.errors -%}
+              <div class="form-error">{{ form.errors | default_errors }}</div>
+            {%- endif -%}
+            {%- if form.posted_successfully? -%}
+              <div class="form-success">{{ 'customer.reset_password.success' | t }}</div>
+            {%- endif -%}
+            
+            <div class="form-group">
+              <label for="RecoverEmail" class="form-label">{{ 'customer.login.email' | t }}</label>
+              <input type="email" name="email" id="RecoverEmail" class="form-input" autocomplete="email" required>
+            </div>
+            
+            <button type="submit" class="btn btn--primary">{{ 'customer.reset_password.submit' | t }}</button>
+            <button type="button" class="btn btn--secondary" data-recover-toggle>{{ 'accessibility.cancel' | t | default: 'Cancel' }}</button>
+          {%- endform -%}
+        </div>
+        
+        <div class="customer-section__alt">
+          <p>{{ 'customer.register.create_account' | t | default: "Don't have an account?" }}</p>
+          <a href="{{ routes.account_register_url }}" class="btn btn--secondary">{{ 'customer.login.create_account' | t }}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .customer-section {
+    min-height: 60vh;
+    display: flex;
+    align-items: center;
+  }
+  
+  .customer-section__grid {
+    max-width: 400px;
+    margin: 0 auto;
+  }
+  
+  .customer-section__title {
+    margin-bottom: var(--space-lg);
+    text-align: center;
+  }
+  
+  .customer-form__actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-md);
+    margin-top: var(--space-lg);
+  }
+  
+  .customer-form__link {
+    font-size: var(--font-size-sm);
+  }
+  
+  .customer-section__recover {
+    display: none;
+    margin-top: var(--space-xl);
+    padding-top: var(--space-xl);
+    border-top: 1px solid var(--color-border);
+  }
+  
+  .customer-section__recover.is-visible {
+    display: block;
+  }
+  
+  .customer-section__recover h2 {
+    margin-bottom: var(--space-lg);
+  }
+  
+  .customer-section__alt {
+    margin-top: var(--space-xl);
+    padding-top: var(--space-xl);
+    border-top: 1px solid var(--color-border);
+    text-align: center;
+  }
+  
+  .customer-section__alt p {
+    margin-bottom: var(--space-md);
+    color: var(--color-text-secondary);
+  }
+</style>
+
+<script>
+  document.querySelectorAll('[data-recover-toggle]').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      document.getElementById('RecoverForm')?.classList.toggle('is-visible');
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Customer login",
+  "tag": "section",
+  "class": "section-main-customers-login",
+  "settings": []
+}
+{% endschema %}

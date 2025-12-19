@@ -1,0 +1,143 @@
+{{ 'section-main-article.css' | asset_url | stylesheet_tag }}
+
+<article class="main-article section--sm">
+  <div class="container">
+    <div class="main-article__grid">
+      <div class="main-article__content">
+        <header class="main-article__header">
+          <div class="main-article__meta">
+            <time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">
+              {{ article.published_at | date: format: 'date' }}
+            </time>
+            {%- if article.author -%}
+              <span>{{ 'blogs.article.author' | t: author: article.author }}</span>
+            {%- endif -%}
+          </div>
+          
+          <h1 class="main-article__title h1">{{ article.title }}</h1>
+          
+          {%- if article.tags.size > 0 -%}
+            <div class="main-article__tags">
+              {%- for tag in article.tags -%}
+                <a href="{{ blog.url }}/tagged/{{ tag | handle }}" class="main-article__tag">{{ tag }}</a>
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+        </header>
+        
+        {%- if article.image -%}
+          <figure class="main-article__image">
+            <img 
+              src="{{ article.image | image_url: width: 1200 }}"
+              srcset="{{ article.image | image_url: width: 600 }} 600w,
+                      {{ article.image | image_url: width: 900 }} 900w,
+                      {{ article.image | image_url: width: 1200 }} 1200w"
+              sizes="(min-width: 992px) 800px, 100vw"
+              alt="{{ article.image.alt | default: article.title }}"
+              width="{{ article.image.width }}"
+              height="{{ article.image.height }}"
+              loading="eager"
+            >
+          </figure>
+        {%- endif -%}
+        
+        <div class="main-article__body rte">
+          {{ article.content }}
+        </div>
+        
+        {%- if settings.share_facebook or settings.share_twitter or settings.share_pinterest -%}
+          <div class="main-article__share">
+            <span class="main-article__share-label">{{ 'blogs.article.share' | t }}:</span>
+            {% render 'share-buttons', url: article.url, title: article.title %}
+          </div>
+        {%- endif -%}
+        
+        <nav class="main-article__nav">
+          {%- if blog.previous_article -%}
+            <a href="{{ blog.previous_article }}" class="main-article__nav-link main-article__nav-link--prev">
+              <span>{{ 'accessibility.previous' | t | default: 'Previous' }}</span>
+            </a>
+          {%- endif -%}
+          
+          <a href="{{ blog.url }}" class="main-article__nav-link main-article__nav-link--back">
+            {{ 'blogs.article.back_to_blog' | t: title: blog.title }}
+          </a>
+          
+          {%- if blog.next_article -%}
+            <a href="{{ blog.next_article }}" class="main-article__nav-link main-article__nav-link--next">
+              <span>{{ 'accessibility.next' | t | default: 'Next' }}</span>
+            </a>
+          {%- endif -%}
+        </nav>
+        
+        {%- if blog.comments_enabled? -%}
+          <div class="main-article__comments">
+            <h2 class="main-article__comments-heading h4">
+              {{ 'blogs.comments.title' | t }} ({{ article.comments_count }})
+            </h2>
+            
+            {%- if article.comments.size > 0 -%}
+              <ul class="main-article__comments-list">
+                {%- for comment in article.comments -%}
+                  <li class="comment">
+                    <p class="comment__meta">
+                      <strong>{{ comment.author }}</strong>
+                      <time datetime="{{ comment.created_at | date: '%Y-%m-%d' }}">
+                        {{ comment.created_at | date: format: 'abbreviated_date' }}
+                      </time>
+                    </p>
+                    <div class="comment__body">{{ comment.content }}</div>
+                  </li>
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
+            
+            {% form 'new_comment', article, class: 'comment-form' %}
+              {%- if form.errors -%}
+                <div class="form-error" role="alert">
+                  {{ form.errors | default_errors }}
+                </div>
+              {%- endif -%}
+              
+              {%- if form.posted_successfully? -%}
+                <div class="form-success" role="status">
+                  {%- if blog.moderated? -%}
+                    {{ 'blogs.comments.moderated' | t }}
+                  {%- else -%}
+                    {{ 'blogs.comments.success' | t }}
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
+              
+              <div class="form-group">
+                <label for="CommentAuthor" class="form-label">{{ 'blogs.comments.name' | t }}</label>
+                <input type="text" name="comment[author]" id="CommentAuthor" class="form-input" required>
+              </div>
+              
+              <div class="form-group">
+                <label for="CommentEmail" class="form-label">{{ 'blogs.comments.email' | t }}</label>
+                <input type="email" name="comment[email]" id="CommentEmail" class="form-input" required>
+              </div>
+              
+              <div class="form-group">
+                <label for="CommentBody" class="form-label">{{ 'blogs.comments.message' | t }}</label>
+                <textarea name="comment[body]" id="CommentBody" class="form-input" rows="5" required></textarea>
+              </div>
+              
+              <button type="submit" class="btn btn--primary">{{ 'blogs.comments.submit' | t }}</button>
+            {% endform %}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</article>
+
+{% schema %}
+{
+  "name": "Article",
+  "tag": "section",
+  "class": "section-main-article",
+  "settings": []
+}
+{% endschema %}

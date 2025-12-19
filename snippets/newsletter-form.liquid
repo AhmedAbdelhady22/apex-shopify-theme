@@ -1,0 +1,38 @@
+{%- comment -%}
+  Newsletter Form Snippet
+  Renders a newsletter signup form for the footer or standalone use.
+{%- endcomment -%}
+
+{% form 'customer', class: 'footer__newsletter-form newsletter-form' %}
+  {%- if form.errors -%}
+    <div class="form-error" role="alert">
+      {{ form.errors.translated_fields['email'] | capitalize }}
+      {{ form.errors.messages['email'] }}
+    </div>
+  {%- endif -%}
+  
+  {%- if form.posted_successfully? -%}
+    <div class="form-success" role="status">
+      {{ 'general.newsletter.success' | t }}
+    </div>
+  {%- else -%}
+    <input type="hidden" name="contact[tags]" value="newsletter">
+    <label for="NewsletterForm--{{ section.id }}" class="visually-hidden">
+      {{ 'general.newsletter.email_placeholder' | t }}
+    </label>
+    <input 
+      type="email"
+      name="contact[email]"
+      id="NewsletterForm--{{ section.id }}"
+      class="form-input"
+      placeholder="{{ 'general.newsletter.email_placeholder' | t }}"
+      autocomplete="email"
+      autocorrect="off"
+      autocapitalize="off"
+      required
+    >
+    <button type="submit" class="btn btn--primary">
+      {{ 'general.newsletter.button' | t }}
+    </button>
+  {%- endif -%}
+{% endform %}

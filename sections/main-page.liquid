@@ -1,0 +1,30 @@
+<section class="main-page section--sm">
+  <div class="container">
+    <header class="main-page__header">
+      <h1 class="main-page__title h2">{{ page.title }}</h1>
+    </header>
+    
+    <div class="main-page__content rte">
+      {{ page.content }}
+    </div>
+  </div>
+</section>
+
+<style>
+  .main-page__header {
+    margin-bottom: var(--space-xl);
+  }
+  
+  .main-page__content {
+    max-width: 800px;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Page content",
+  "tag": "section",
+  "class": "section-main-page",
+  "settings": []
+}
+{% endschema %}

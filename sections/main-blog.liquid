@@ -1,0 +1,131 @@
+{{ 'section-main-blog.css' | asset_url | stylesheet_tag }}
+
+{%- paginate blog.articles by section.settings.articles_per_page -%}
+<section class="main-blog section--sm">
+  <div class="container">
+    <header class="main-blog__header">
+      <h1 class="main-blog__title h2">{{ blog.title }}</h1>
+      {%- if blog.tags.size > 0 -%}
+        <nav class="main-blog__tags" aria-label="Blog tags">
+          <a href="{{ blog.url }}" class="main-blog__tag{% unless current_tags %} is-active{% endunless %}">
+            {{ 'blogs.article.all' | t | default: 'All' }}
+          </a>
+          {%- for tag in blog.all_tags -%}
+            <a href="{{ blog.url }}/tagged/{{ tag | handle }}" class="main-blog__tag{% if current_tags contains tag %} is-active{% endif %}">
+              {{ tag }}
+            </a>
+          {%- endfor -%}
+        </nav>
+      {%- endif -%}
+    </header>
+
+    {%- if blog.articles.size > 0 -%}
+      <div class="main-blog__grid" data-animate="{{ settings.animation_style }}">
+        {%- for article in blog.articles -%}
+          <article class="article-card">
+            {%- if article.image -%}
+              <a href="{{ article.url }}" class="article-card__image">
+                <img 
+                  src="{{ article.image | image_url: width: 800 }}"
+                  srcset="{{ article.image | image_url: width: 400 }} 400w,
+                          {{ article.image | image_url: width: 600 }} 600w,
+                          {{ article.image | image_url: width: 800 }} 800w"
+                  sizes="(min-width: 992px) 33vw, (min-width: 576px) 50vw, 100vw"
+                  alt="{{ article.image.alt | default: article.title }}"
+                  width="{{ article.image.width }}"
+                  height="{{ article.image.height }}"
+                  loading="lazy"
+                >
+              </a>
+            {%- endif -%}
+            
+            <div class="article-card__content">
+              <div class="article-card__meta">
+                <time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">
+                  {{ article.published_at | date: format: 'abbreviated_date' }}
+                </time>
+                {%- if section.settings.show_author -%}
+                  <span>{{ 'blogs.article.author' | t: author: article.author }}</span>
+                {%- endif -%}
+              </div>
+              
+              <h2 class="article-card__title h4">
+                <a href="{{ article.url }}">{{ article.title }}</a>
+              </h2>
+              
+              {%- if article.excerpt.size > 0 -%}
+                <p class="article-card__excerpt">{{ article.excerpt | strip_html | truncatewords: 20 }}</p>
+              {%- endif -%}
+              
+              <a href="{{ article.url }}" class="article-card__link link">
+                {{ 'blogs.article.read_more' | t }}
+              </a>
+            </div>
+          </article>
+        {%- endfor -%}
+      </div>
+
+      {%- if paginate.pages > 1 -%}
+        <nav class="pagination" role="navigation" aria-label="Pagination">
+          {%- if paginate.previous -%}
+            <a href="{{ paginate.previous.url }}" class="pagination__arrow" aria-label="{{ 'accessibility.pagination.previous' | t }}">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M15 18l-6-6 6-6"/>
+              </svg>
+            </a>
+          {%- endif -%}
+          
+          <ol class="pagination__list" role="list">
+            {%- for part in paginate.parts -%}
+              <li>
+                {%- if part.is_link -%}
+                  <a href="{{ part.url }}" class="pagination__link">{{ part.title }}</a>
+                {%- elsif part.title == paginate.current_page -%}
+                  <span class="pagination__current" aria-current="page">{{ part.title }}</span>
+                {%- else -%}
+                  <span class="pagination__ellipsis">{{ part.title }}</span>
+                {%- endif -%}
+              </li>
+            {%- endfor -%}
+          </ol>
+          
+          {%- if paginate.next -%}
+            <a href="{{ paginate.next.url }}" class="pagination__arrow" aria-label="{{ 'accessibility.pagination.next' | t }}">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 18l6-6-6-6"/>
+              </svg>
+            </a>
+          {%- endif -%}
+        </nav>
+      {%- endif -%}
+    {%- else -%}
+      <p class="main-blog__empty">{{ 'blogs.article.no_articles' | t | default: 'No articles yet.' }}</p>
+    {%- endif -%}
+  </div>
+</section>
+{%- endpaginate -%}
+
+{% schema %}
+{
+  "name": "Blog posts",
+  "tag": "section",
+  "class": "section-main-blog",
+  "settings": [
+    {
+      "type": "range",
+      "id": "articles_per_page",
+      "label": "Articles per page",
+      "min": 3,
+      "max": 12,
+      "step": 3,
+      "default": 9
+    },
+    {
+      "type": "checkbox",
+      "id": "show_author",
+      "label": "Show author",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

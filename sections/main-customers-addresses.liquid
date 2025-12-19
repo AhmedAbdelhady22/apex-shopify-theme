@@ -1,0 +1,93 @@
+<section class="customer-section section--sm">
+  <div class="container">
+    <a href="{{ routes.account_url }}" class="customer-section__back link">
+      ← {{ 'customer.addresses.back_to_account' | t | default: 'Back to account' }}
+    </a>
+    
+    <h1 class="h2">{{ 'customer.addresses.title' | t }}</h1>
+    
+    <div class="customer-addresses__grid">
+      {%- for address in customer.addresses -%}
+        <div class="address-card{% if address == customer.default_address %} address-card--default{% endif %}">
+          {%- if address == customer.default_address -%}
+            <span class="address-card__badge">{{ 'customer.addresses.default' | t }}</span>
+          {%- endif -%}
+          <address>{{ address | format_address }}</address>
+          <div class="address-card__actions">
+            <button type="button" class="btn btn--secondary btn--sm" data-edit-address="{{ address.id }}">
+              {{ 'customer.addresses.edit' | t }}
+            </button>
+            <button type="button" class="btn btn--tertiary btn--sm" data-delete-address="{{ address.id }}">
+              {{ 'customer.addresses.delete' | t }}
+            </button>
+          </div>
+        </div>
+      {%- endfor -%}
+      
+      <button type="button" class="address-card address-card--new btn btn--secondary" data-add-address>
+        + {{ 'customer.addresses.add_new' | t }}
+      </button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .customer-addresses__grid {
+    display: grid;
+    gap: var(--space-lg);
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    margin-top: var(--space-xl);
+  }
+  
+  .address-card {
+    position: relative;
+    padding: var(--space-lg);
+    background-color: var(--color-surface);
+    border-radius: var(--border-radius);
+    border: 1px solid var(--color-border);
+  }
+  
+  .address-card--default {
+    border-color: var(--color-primary);
+  }
+  
+  .address-card__badge {
+    position: absolute;
+    top: var(--space-sm);
+    right: var(--space-sm);
+    padding: var(--space-xs) var(--space-sm);
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    background-color: var(--color-primary);
+    color: var(--color-background);
+    border-radius: var(--border-radius);
+  }
+  
+  .address-card address {
+    font-style: normal;
+    font-size: var(--font-size-sm);
+    line-height: 1.6;
+    margin-bottom: var(--space-md);
+  }
+  
+  .address-card__actions {
+    display: flex;
+    gap: var(--space-sm);
+  }
+  
+  .address-card--new {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 150px;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Customer addresses",
+  "tag": "section",
+  "class": "section-main-customers-addresses",
+  "settings": []
+}
+{% endschema %}

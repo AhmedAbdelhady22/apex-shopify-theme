@@ -1,0 +1,19 @@
+{
+    "sections": {
+        "main": {
+            "type": "main-article",
+            "settings": {}
+        },
+        "newsletter": {
+            "type": "newsletter",
+            "settings": {
+                "heading": "Subscribe to our newsletter",
+                "text": "Stay up to date with the latest news and articles."
+            }
+        }
+    },
+    "order": [
+        "main",
+        "newsletter"
+    ]
+}

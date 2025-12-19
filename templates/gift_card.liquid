@@ -1,0 +1,25 @@
+{% layout none %}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ 'gift_cards.issued.title' | t }} - {{ shop.name }}</title>
+  
+  {{ 'base.css' | asset_url | stylesheet_tag }}
+  
+  <style>
+    :root {
+      --color-background: {{ settings.color_background }};
+      --color-surface: {{ settings.color_surface }};
+      --color-text: {{ settings.color_text }};
+      --color-primary: {{ settings.color_primary }};
+      --color-accent: {{ settings.color_accent }};
+      --color-border: {{ settings.color_border }};
+    }
+  </style>
+</head>
+<body>
+  {% section 'gift-card' %}
+</body>
+</html>

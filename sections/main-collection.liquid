@@ -1,0 +1,250 @@
+{{ 'section-main-collection.css' | asset_url | stylesheet_tag }}
+
+{%- paginate collection.products by section.settings.products_per_page -%}
+<section class="main-collection section--sm">
+  <div class="container">
+    {%- comment -%} Collection Header {%- endcomment -%}
+    <header class="main-collection__header">
+      <h1 class="main-collection__title h2">{{ collection.title }}</h1>
+      {%- if collection.description != blank -%}
+        <div class="main-collection__description rte">{{ collection.description }}</div>
+      {%- endif -%}
+    </header>
+
+    {%- comment -%} Toolbar: Filter/Sort {%- endcomment -%}
+    <div class="main-collection__toolbar">
+      <div class="main-collection__count">
+        {{ 'collections.general.products_count' | t: count: collection.products_count }}
+      </div>
+      
+      <div class="main-collection__actions">
+        {%- if section.settings.enable_filtering -%}
+          <button type="button" class="btn btn--secondary btn--sm" data-filter-toggle>
+            {% render 'icon-filter' %}
+            {{ 'collections.filtering.title' | t }}
+          </button>
+        {%- endif -%}
+        
+        {%- if section.settings.enable_sorting -%}
+          <div class="main-collection__sort form-select">
+            <label for="SortBy" class="visually-hidden">{{ 'collections.sorting.title' | t }}</label>
+            <select name="sort_by" id="SortBy" data-sort-select>
+              {%- for option in collection.sort_options -%}
+                <option value="{{ option.value }}" {% if option.value == collection.sort_by %}selected{% endif %}>
+                  {{ option.name }}
+                </option>
+              {%- endfor -%}
+            </select>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <div class="main-collection__grid-wrapper">
+      {%- comment -%} Filters Sidebar {%- endcomment -%}
+      {%- if section.settings.enable_filtering -%}
+        <aside class="main-collection__filters" id="CollectionFilters" data-filters>
+          <div class="main-collection__filters-header">
+            <h2 class="h5">{{ 'collections.filtering.title' | t }}</h2>
+            <button type="button" class="main-collection__filters-close hide-desktop" data-filter-close aria-label="{{ 'accessibility.close' | t }}">
+              {% render 'icon-close' %}
+            </button>
+          </div>
+          
+          <form class="main-collection__filters-form" data-filter-form>
+            {%- for filter in collection.filters -%}
+              <apex-collapsible class="main-collection__filter" open>
+                <button type="button" class="main-collection__filter-trigger" data-collapsible-trigger aria-expanded="true">
+                  <span>{{ filter.label }}</span>
+                  {% render 'icon-chevron-down' %}
+                </button>
+                <div class="main-collection__filter-content" data-collapsible-content>
+                  {%- case filter.type -%}
+                    {%- when 'list' -%}
+                      <ul class="main-collection__filter-list" role="list">
+                        {%- for value in filter.values -%}
+                          <li>
+                            <label class="form-check">
+                              <input 
+                                type="checkbox"
+                                name="{{ value.param_name }}"
+                                value="{{ value.value }}"
+                                {% if value.active %}checked{% endif %}
+                                {% if value.count == 0 and value.active == false %}disabled{% endif %}
+                              >
+                              <span class="form-check-label">
+                                {{ value.label }}
+                                <span class="main-collection__filter-count">({{ value.count }})</span>
+                              </span>
+                            </label>
+                          </li>
+                        {%- endfor -%}
+                      </ul>
+                    {%- when 'price_range' -%}
+                      <div class="main-collection__price-range">
+                        <div class="main-collection__price-inputs">
+                          <div class="form-group">
+                            <label for="Filter-{{ filter.param_name }}-from">{{ 'collections.filtering.from' | t }}</label>
+                            <input 
+                              type="number"
+                              id="Filter-{{ filter.param_name }}-from"
+                              name="{{ filter.param_name }}"
+                              class="form-input"
+                              min="0"
+                              max="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
+                              {% if filter.min_value.value %}value="{{ filter.min_value.value | money_without_currency | replace: ',', '' }}"{% endif %}
+                              placeholder="0"
+                            >
+                          </div>
+                          <span>–</span>
+                          <div class="form-group">
+                            <label for="Filter-{{ filter.param_name }}-to">{{ 'collections.filtering.to' | t }}</label>
+                            <input 
+                              type="number"
+                              id="Filter-{{ filter.param_name }}-to"
+                              name="{{ filter.param_name }}"
+                              class="form-input"
+                              min="0"
+                              max="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
+                              {% if filter.max_value.value %}value="{{ filter.max_value.value | money_without_currency | replace: ',', '' }}"{% endif %}
+                              placeholder="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
+                            >
+                          </div>
+                        </div>
+                      </div>
+                  {%- endcase -%}
+                </div>
+              </apex-collapsible>
+            {%- endfor -%}
+            
+            <button type="submit" class="btn btn--primary btn--full">
+              {{ 'collections.filtering.apply' | t }}
+            </button>
+            
+            {%- if collection.filters.size > 0 -%}
+              <a href="{{ collection.url }}?sort_by={{ collection.sort_by }}" class="btn btn--tertiary">
+                {{ 'collections.filtering.clear_all' | t }}
+              </a>
+            {%- endif -%}
+          </form>
+        </aside>
+      {%- endif -%}
+
+      {%- comment -%} Products Grid {%- endcomment -%}
+      <div class="main-collection__products">
+        {%- if collection.products.size > 0 -%}
+          <div class="product-grid" data-animate="{{ settings.animation_style }}">
+            {%- for product in collection.products -%}
+              {% render 'product-card', product: product %}
+            {%- endfor -%}
+          </div>
+
+          {%- comment -%} Pagination {%- endcomment -%}
+          {%- if paginate.pages > 1 -%}
+            <nav class="pagination" role="navigation" aria-label="Pagination">
+              {%- if paginate.previous -%}
+                <a href="{{ paginate.previous.url }}" class="pagination__arrow" aria-label="{{ 'accessibility.pagination.previous' | t }}">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M15 18l-6-6 6-6"/>
+                  </svg>
+                </a>
+              {%- endif -%}
+              
+              <ol class="pagination__list" role="list">
+                {%- for part in paginate.parts -%}
+                  <li>
+                    {%- if part.is_link -%}
+                      <a href="{{ part.url }}" class="pagination__link" aria-label="{{ 'accessibility.pagination.page' | t: number: part.title }}">
+                        {{ part.title }}
+                      </a>
+                    {%- elsif part.title == paginate.current_page -%}
+                      <span class="pagination__current" aria-current="page">{{ part.title }}</span>
+                    {%- else -%}
+                      <span class="pagination__ellipsis">{{ part.title }}</span>
+                    {%- endif -%}
+                  </li>
+                {%- endfor -%}
+              </ol>
+              
+              {%- if paginate.next -%}
+                <a href="{{ paginate.next.url }}" class="pagination__arrow" aria-label="{{ 'accessibility.pagination.next' | t }}">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 18l6-6-6-6"/>
+                  </svg>
+                </a>
+              {%- endif -%}
+            </nav>
+          {%- endif -%}
+        {%- else -%}
+          <p class="main-collection__empty">{{ 'collections.general.no_products' | t }}</p>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+{%- endpaginate -%}
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Sort select
+    const sortSelect = document.querySelector('[data-sort-select]');
+    sortSelect?.addEventListener('change', function() {
+      const url = new URL(window.location);
+      url.searchParams.set('sort_by', this.value);
+      window.location = url.toString();
+    });
+    
+    // Mobile filter toggle
+    const filterToggle = document.querySelector('[data-filter-toggle]');
+    const filterClose = document.querySelector('[data-filter-close]');
+    const filters = document.getElementById('CollectionFilters');
+    const overlay = document.getElementById('shopify-section-overlay');
+    
+    function openFilters() {
+      filters?.classList.add('is-open');
+      overlay?.classList.add('is-active');
+      document.body.style.overflow = 'hidden';
+    }
+    
+    function closeFilters() {
+      filters?.classList.remove('is-open');
+      overlay?.classList.remove('is-active');
+      document.body.style.overflow = '';
+    }
+    
+    filterToggle?.addEventListener('click', openFilters);
+    filterClose?.addEventListener('click', closeFilters);
+    overlay?.addEventListener('click', closeFilters);
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Collection products",
+  "tag": "section",
+  "class": "section-main-collection",
+  "settings": [
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "label": "Products per page",
+      "min": 4,
+      "max": 24,
+      "step": 4,
+      "default": 12
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_filtering",
+      "label": "Enable filtering",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sorting",
+      "label": "Enable sorting",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,113 @@
+<section class="main-list-collections section--sm">
+  <div class="container">
+    <header class="main-list-collections__header">
+      <h1 class="main-list-collections__title h2">{{ 'collections.general.all_collections' | t | default: 'Collections' }}</h1>
+    </header>
+    
+    <div class="main-list-collections__grid">
+      {%- for collection in collections -%}
+        {%- unless collection.handle == 'all' -%}
+          <a href="{{ collection.url }}" class="collection-card">
+            <div class="collection-card__image">
+              {%- if collection.image -%}
+                <img 
+                  src="{{ collection.image | image_url: width: 600 }}"
+                  srcset="{{ collection.image | image_url: width: 300 }} 300w,
+                          {{ collection.image | image_url: width: 450 }} 450w,
+                          {{ collection.image | image_url: width: 600 }} 600w"
+                  sizes="(min-width: 992px) 25vw, (min-width: 576px) 50vw, 100vw"
+                  alt="{{ collection.image.alt | default: collection.title }}"
+                  width="{{ collection.image.width }}"
+                  height="{{ collection.image.height }}"
+                  loading="lazy"
+                >
+              {%- elsif collection.products.first.featured_image -%}
+                <img 
+                  src="{{ collection.products.first.featured_image | image_url: width: 600 }}"
+                  alt="{{ collection.title }}"
+                  width="600"
+                  height="600"
+                  loading="lazy"
+                >
+              {%- else -%}
+                {{ 'collection-1' | placeholder_svg_tag: 'placeholder-svg' }}
+              {%- endif -%}
+            </div>
+            <div class="collection-card__content">
+              <h2 class="collection-card__title h4">{{ collection.title }}</h2>
+              <span class="collection-card__count">{{ collection.products_count }} {{ 'collections.general.products' | t | default: 'products' }}</span>
+            </div>
+          </a>
+        {%- endunless -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<style>
+  .main-list-collections__header {
+    margin-bottom: var(--space-xl);
+  }
+  
+  .main-list-collections__grid {
+    display: grid;
+    gap: var(--space-lg);
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  @media (min-width: 768px) {
+    .main-list-collections__grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  
+  @media (min-width: 1200px) {
+    .main-list-collections__grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+  
+  .collection-card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+  }
+  
+  .collection-card__image {
+    position: relative;
+    aspect-ratio: 1;
+    margin-bottom: var(--space-md);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    background-color: var(--color-surface);
+  }
+  
+  .collection-card__image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--duration-long) ease;
+  }
+  
+  .collection-card:hover .collection-card__image img {
+    transform: scale(1.03);
+  }
+  
+  .collection-card__title {
+    margin: 0 0 var(--space-xs);
+  }
+  
+  .collection-card__count {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Collection list",
+  "tag": "section",
+  "class": "section-main-list-collections",
+  "settings": []
+}
+{% endschema %}

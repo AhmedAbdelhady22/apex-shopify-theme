@@ -1,0 +1,200 @@
+/* ===============================================
+   APEX THEME - PRODUCT MEDIA GALLERY STYLES
+   =============================================== */
+
+product-media-gallery {
+    display: block;
+    position: relative;
+}
+
+/* Main gallery container */
+[data-media-main] {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--border-radius);
+    background-color: var(--color-surface);
+}
+
+[data-media-id] {
+    display: none;
+}
+
+[data-media-id].is-active {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+[data-media-id] img,
+[data-media-id] video,
+[data-media-id] iframe {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Navigation arrows */
+.product-gallery__nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-background);
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity var(--duration-short) ease;
+}
+
+product-media-gallery:hover .product-gallery__nav {
+    opacity: 1;
+}
+
+.product-gallery__nav:hover {
+    background-color: var(--color-surface);
+}
+
+.product-gallery__nav--prev {
+    left: var(--space-md);
+}
+
+.product-gallery__nav--next {
+    right: var(--space-md);
+}
+
+.product-gallery__nav svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* Thumbnails */
+.product-gallery__thumbnails {
+    display: flex;
+    gap: var(--space-sm);
+    margin-top: var(--space-md);
+    overflow-x: auto;
+    padding-bottom: var(--space-sm);
+    scrollbar-width: thin;
+}
+
+.product-gallery__thumbnail {
+    flex-shrink: 0;
+    width: 70px;
+    height: 70px;
+    padding: 0;
+    background: none;
+    border: 2px solid transparent;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    overflow: hidden;
+    transition: border-color var(--duration-short) ease;
+}
+
+.product-gallery__thumbnail:hover,
+.product-gallery__thumbnail.is-active {
+    border-color: var(--color-primary);
+}
+
+.product-gallery__thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Zoom Modal */
+.product-zoom-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: all var(--duration-default) ease;
+}
+
+.product-zoom-modal.is-open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.product-zoom-modal__overlay {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.9);
+    cursor: pointer;
+}
+
+.product-zoom-modal__content {
+    position: relative;
+    max-width: 90vw;
+    max-height: 90vh;
+}
+
+.product-zoom-modal__image {
+    max-width: 100%;
+    max-height: 90vh;
+    object-fit: contain;
+}
+
+.product-zoom-modal__close {
+    position: absolute;
+    top: -44px;
+    right: 0;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+    transition: opacity var(--duration-short) ease;
+}
+
+.product-zoom-modal__close:hover {
+    opacity: 0.7;
+}
+
+.product-zoom-modal__nav {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    background-color: rgba(255, 255, 255, 0.1);
+    border: none;
+    border-radius: 50%;
+    color: white;
+    cursor: pointer;
+    transition: background-color var(--duration-short) ease;
+}
+
+.product-zoom-modal__nav:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.product-zoom-modal__nav--prev {
+    left: var(--space-lg);
+}
+
+.product-zoom-modal__nav--next {
+    right: var(--space-lg);
+}
+
+/* Cursor zoom hint */
+[data-zoom-trigger] {
+    cursor: zoom-in;
+}
